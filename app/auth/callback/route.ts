@@ -2,9 +2,11 @@ import { createServerClient } from '@supabase/ssr';
 import { type EmailOtpType } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
+import { requestOrigin } from '@/lib/request-origin';
 
 export async function GET(request: Request) {
-  const { searchParams, origin } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const origin = await requestOrigin(request.url);
   const next = searchParams.get('next') ?? '/dashboard';
 
   const cookieStore = await cookies();
